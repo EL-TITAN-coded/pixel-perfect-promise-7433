@@ -14,7 +14,16 @@ import { Route as RetailerRouteImport } from './routes/_retailer'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as RegisterRouteImport } from './routes/register'
+import { Route as RetailerAccountRouteImport } from './routes/_retailer.account'
+import { Route as RetailerBusinessProfileRouteImport } from './routes/_retailer.business-profile'
+import { Route as RetailerChatRouteImport } from './routes/_retailer.chat'
 import { Route as RetailerDashboardRouteImport } from './routes/_retailer.dashboard'
+import { Route as AdminIndexRouteImport } from './routes/admin.index'
+import { Route as AdminAiProvidersRouteImport } from './routes/admin.ai-providers'
+import { Route as AdminAuditsRouteImport } from './routes/admin.audits'
+import { Route as AdminPaymentsRouteImport } from './routes/admin.payments'
+import { Route as AdminSystemStatusRouteImport } from './routes/admin.system-status'
+import { Route as AdminUsersRouteImport } from './routes/admin.users'
 import { Route as RetailerAuditsIndexRouteImport } from './routes/_retailer.audits.index'
 import { Route as RetailerAuditsIdRouteImport } from './routes/_retailer.audits.$id'
 import { Route as RetailerSmartAuditIndexRouteImport } from './routes/_retailer.smart-audit.index'
@@ -45,10 +54,55 @@ const RegisterRoute = RegisterRouteImport.update({
   path: '/register',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RetailerAccountRoute = RetailerAccountRouteImport.update({
+  id: '/account',
+  path: '/account',
+  getParentRoute: () => RetailerRoute,
+} as any)
+const RetailerBusinessProfileRoute = RetailerBusinessProfileRouteImport.update({
+  id: '/business-profile',
+  path: '/business-profile',
+  getParentRoute: () => RetailerRoute,
+} as any)
+const RetailerChatRoute = RetailerChatRouteImport.update({
+  id: '/chat',
+  path: '/chat',
+  getParentRoute: () => RetailerRoute,
+} as any)
 const RetailerDashboardRoute = RetailerDashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
   getParentRoute: () => RetailerRoute,
+} as any)
+const AdminIndexRoute = AdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminAiProvidersRoute = AdminAiProvidersRouteImport.update({
+  id: '/ai-providers',
+  path: '/ai-providers',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminAuditsRoute = AdminAuditsRouteImport.update({
+  id: '/audits',
+  path: '/audits',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminPaymentsRoute = AdminPaymentsRouteImport.update({
+  id: '/payments',
+  path: '/payments',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminSystemStatusRoute = AdminSystemStatusRouteImport.update({
+  id: '/system-status',
+  path: '/system-status',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminUsersRoute = AdminUsersRouteImport.update({
+  id: '/users',
+  path: '/users',
+  getParentRoute: () => AdminRoute,
 } as any)
 const RetailerAuditsIndexRoute = RetailerAuditsIndexRouteImport.update({
   id: '/audits/',
@@ -79,10 +133,19 @@ const RetailerAuditsIdReportRoute = RetailerAuditsIdReportRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/admin': typeof AdminRoute
+  '/admin': typeof AdminRouteWithChildren
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
+  '/account': typeof RetailerAccountRoute
+  '/business-profile': typeof RetailerBusinessProfileRoute
+  '/chat': typeof RetailerChatRoute
   '/dashboard': typeof RetailerDashboardRoute
+  '/admin/ai-providers': typeof AdminAiProvidersRoute
+  '/admin/audits': typeof AdminAuditsRoute
+  '/admin/payments': typeof AdminPaymentsRoute
+  '/admin/system-status': typeof AdminSystemStatusRoute
+  '/admin/users': typeof AdminUsersRoute
+  '/admin/': typeof AdminIndexRoute
   '/audits/$id': typeof RetailerAuditsIdRoute
   '/smart-audit/results': typeof RetailerSmartAuditResultsRoute
   '/audits/': typeof RetailerAuditsIndexRoute
@@ -91,10 +154,18 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/admin': typeof AdminRoute
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
+  '/account': typeof RetailerAccountRoute
+  '/business-profile': typeof RetailerBusinessProfileRoute
+  '/chat': typeof RetailerChatRoute
   '/dashboard': typeof RetailerDashboardRoute
+  '/admin/ai-providers': typeof AdminAiProvidersRoute
+  '/admin/audits': typeof AdminAuditsRoute
+  '/admin/payments': typeof AdminPaymentsRoute
+  '/admin/system-status': typeof AdminSystemStatusRoute
+  '/admin/users': typeof AdminUsersRoute
+  '/admin': typeof AdminIndexRoute
   '/audits/$id': typeof RetailerAuditsIdRoute
   '/smart-audit/results': typeof RetailerSmartAuditResultsRoute
   '/audits': typeof RetailerAuditsIndexRoute
@@ -105,10 +176,19 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_retailer': typeof RetailerRouteWithChildren
-  '/admin': typeof AdminRoute
+  '/admin': typeof AdminRouteWithChildren
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
+  '/_retailer/account': typeof RetailerAccountRoute
+  '/_retailer/business-profile': typeof RetailerBusinessProfileRoute
+  '/_retailer/chat': typeof RetailerChatRoute
   '/_retailer/dashboard': typeof RetailerDashboardRoute
+  '/admin/ai-providers': typeof AdminAiProvidersRoute
+  '/admin/audits': typeof AdminAuditsRoute
+  '/admin/payments': typeof AdminPaymentsRoute
+  '/admin/system-status': typeof AdminSystemStatusRoute
+  '/admin/users': typeof AdminUsersRoute
+  '/admin/': typeof AdminIndexRoute
   '/_retailer/audits/$id': typeof RetailerAuditsIdRoute
   '/_retailer/smart-audit/results': typeof RetailerSmartAuditResultsRoute
   '/_retailer/audits/': typeof RetailerAuditsIndexRoute
@@ -122,7 +202,16 @@ export interface FileRouteTypes {
     | '/admin'
     | '/login'
     | '/register'
+    | '/account'
+    | '/business-profile'
+    | '/chat'
     | '/dashboard'
+    | '/admin/ai-providers'
+    | '/admin/audits'
+    | '/admin/payments'
+    | '/admin/system-status'
+    | '/admin/users'
+    | '/admin/'
     | '/audits/$id'
     | '/smart-audit/results'
     | '/audits/'
@@ -131,10 +220,18 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/admin'
     | '/login'
     | '/register'
+    | '/account'
+    | '/business-profile'
+    | '/chat'
     | '/dashboard'
+    | '/admin/ai-providers'
+    | '/admin/audits'
+    | '/admin/payments'
+    | '/admin/system-status'
+    | '/admin/users'
+    | '/admin'
     | '/audits/$id'
     | '/smart-audit/results'
     | '/audits'
@@ -147,7 +244,16 @@ export interface FileRouteTypes {
     | '/admin'
     | '/login'
     | '/register'
+    | '/_retailer/account'
+    | '/_retailer/business-profile'
+    | '/_retailer/chat'
     | '/_retailer/dashboard'
+    | '/admin/ai-providers'
+    | '/admin/audits'
+    | '/admin/payments'
+    | '/admin/system-status'
+    | '/admin/users'
+    | '/admin/'
     | '/_retailer/audits/$id'
     | '/_retailer/smart-audit/results'
     | '/_retailer/audits/'
@@ -158,7 +264,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   RetailerRoute: typeof RetailerRouteWithChildren
-  AdminRoute: typeof AdminRoute
+  AdminRoute: typeof AdminRouteWithChildren
   LoginRoute: typeof LoginRoute
   RegisterRoute: typeof RegisterRoute
 }
@@ -200,12 +306,75 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RegisterRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_retailer/account': {
+      id: '/_retailer/account'
+      path: '/account'
+      fullPath: '/account'
+      preLoaderRoute: typeof RetailerAccountRouteImport
+      parentRoute: typeof RetailerRoute
+    }
+    '/_retailer/business-profile': {
+      id: '/_retailer/business-profile'
+      path: '/business-profile'
+      fullPath: '/business-profile'
+      preLoaderRoute: typeof RetailerBusinessProfileRouteImport
+      parentRoute: typeof RetailerRoute
+    }
+    '/_retailer/chat': {
+      id: '/_retailer/chat'
+      path: '/chat'
+      fullPath: '/chat'
+      preLoaderRoute: typeof RetailerChatRouteImport
+      parentRoute: typeof RetailerRoute
+    }
     '/_retailer/dashboard': {
       id: '/_retailer/dashboard'
       path: '/dashboard'
       fullPath: '/dashboard'
       preLoaderRoute: typeof RetailerDashboardRouteImport
       parentRoute: typeof RetailerRoute
+    }
+    '/admin/': {
+      id: '/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/ai-providers': {
+      id: '/admin/ai-providers'
+      path: '/ai-providers'
+      fullPath: '/admin/ai-providers'
+      preLoaderRoute: typeof AdminAiProvidersRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/audits': {
+      id: '/admin/audits'
+      path: '/audits'
+      fullPath: '/admin/audits'
+      preLoaderRoute: typeof AdminAuditsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/payments': {
+      id: '/admin/payments'
+      path: '/payments'
+      fullPath: '/admin/payments'
+      preLoaderRoute: typeof AdminPaymentsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/system-status': {
+      id: '/admin/system-status'
+      path: '/system-status'
+      fullPath: '/admin/system-status'
+      preLoaderRoute: typeof AdminSystemStatusRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/users': {
+      id: '/admin/users'
+      path: '/users'
+      fullPath: '/admin/users'
+      preLoaderRoute: typeof AdminUsersRouteImport
+      parentRoute: typeof AdminRoute
     }
     '/_retailer/audits/': {
       id: '/_retailer/audits/'
@@ -246,6 +415,9 @@ declare module '@tanstack/react-router' {
 }
 
 interface RetailerRouteChildren {
+  RetailerAccountRoute: typeof RetailerAccountRoute
+  RetailerBusinessProfileRoute: typeof RetailerBusinessProfileRoute
+  RetailerChatRoute: typeof RetailerChatRoute
   RetailerDashboardRoute: typeof RetailerDashboardRoute
   RetailerAuditsIdRoute: typeof RetailerAuditsIdRoute
   RetailerSmartAuditResultsRoute: typeof RetailerSmartAuditResultsRoute
@@ -255,6 +427,9 @@ interface RetailerRouteChildren {
 }
 
 const RetailerRouteChildren: RetailerRouteChildren = {
+  RetailerAccountRoute: RetailerAccountRoute,
+  RetailerBusinessProfileRoute: RetailerBusinessProfileRoute,
+  RetailerChatRoute: RetailerChatRoute,
   RetailerDashboardRoute: RetailerDashboardRoute,
   RetailerAuditsIdRoute: RetailerAuditsIdRoute,
   RetailerSmartAuditResultsRoute: RetailerSmartAuditResultsRoute,
@@ -267,10 +442,30 @@ const RetailerRouteWithChildren = RetailerRoute._addFileChildren(
   RetailerRouteChildren,
 )
 
+interface AdminRouteChildren {
+  AdminAiProvidersRoute: typeof AdminAiProvidersRoute
+  AdminAuditsRoute: typeof AdminAuditsRoute
+  AdminPaymentsRoute: typeof AdminPaymentsRoute
+  AdminSystemStatusRoute: typeof AdminSystemStatusRoute
+  AdminUsersRoute: typeof AdminUsersRoute
+  AdminIndexRoute: typeof AdminIndexRoute
+}
+
+const AdminRouteChildren: AdminRouteChildren = {
+  AdminAiProvidersRoute: AdminAiProvidersRoute,
+  AdminAuditsRoute: AdminAuditsRoute,
+  AdminPaymentsRoute: AdminPaymentsRoute,
+  AdminSystemStatusRoute: AdminSystemStatusRoute,
+  AdminUsersRoute: AdminUsersRoute,
+  AdminIndexRoute: AdminIndexRoute,
+}
+
+const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   RetailerRoute: RetailerRouteWithChildren,
-  AdminRoute: AdminRoute,
+  AdminRoute: AdminRouteWithChildren,
   LoginRoute: LoginRoute,
   RegisterRoute: RegisterRoute,
 }

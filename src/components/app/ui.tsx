@@ -51,7 +51,7 @@ export const severityTone: Record<Severity, Tone> = { Low: "info", Moderate: "wa
 
 export function SeverityBadge({ severity }: { severity: Severity }) {
   return (
-    <Pill tone={severityTone[severity]} dot className={severity === "Critical" ? "bg-destructive text-destructive-foreground border-destructive [&>span]:bg-destructive-foreground" : undefined}>
+    <Pill tone={severityTone[severity]} dot className={severity === "Critical" ? "bg-destructive text-destructive-foreground border-destructive [&>span]:bg-destructive-foreground" : ""}>
       {severity}
     </Pill>
   );
