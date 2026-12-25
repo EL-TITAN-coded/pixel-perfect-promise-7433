@@ -10,33 +10,157 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as RetailerRouteImport } from './routes/_retailer'
+import { Route as AdminRouteImport } from './routes/admin'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as RegisterRouteImport } from './routes/register'
+import { Route as RetailerDashboardRouteImport } from './routes/_retailer.dashboard'
+import { Route as RetailerAuditsIndexRouteImport } from './routes/_retailer.audits.index'
+import { Route as RetailerAuditsIdRouteImport } from './routes/_retailer.audits.$id'
+import { Route as RetailerSmartAuditIndexRouteImport } from './routes/_retailer.smart-audit.index'
+import { Route as RetailerSmartAuditResultsRouteImport } from './routes/_retailer.smart-audit.results'
+import { Route as RetailerAuditsIdReportRouteImport } from './routes/_retailer.audits.$id_.report'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RetailerRoute = RetailerRouteImport.update({
+  id: '/_retailer',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RegisterRoute = RegisterRouteImport.update({
+  id: '/register',
+  path: '/register',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RetailerDashboardRoute = RetailerDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => RetailerRoute,
+} as any)
+const RetailerAuditsIndexRoute = RetailerAuditsIndexRouteImport.update({
+  id: '/audits/',
+  path: '/audits/',
+  getParentRoute: () => RetailerRoute,
+} as any)
+const RetailerAuditsIdRoute = RetailerAuditsIdRouteImport.update({
+  id: '/audits/$id',
+  path: '/audits/$id',
+  getParentRoute: () => RetailerRoute,
+} as any)
+const RetailerSmartAuditIndexRoute = RetailerSmartAuditIndexRouteImport.update({
+  id: '/smart-audit/',
+  path: '/smart-audit/',
+  getParentRoute: () => RetailerRoute,
+} as any)
+const RetailerSmartAuditResultsRoute =
+  RetailerSmartAuditResultsRouteImport.update({
+    id: '/smart-audit/results',
+    path: '/smart-audit/results',
+    getParentRoute: () => RetailerRoute,
+  } as any)
+const RetailerAuditsIdReportRoute = RetailerAuditsIdReportRouteImport.update({
+  id: '/audits/$id_/report',
+  path: '/audits/$id/report',
+  getParentRoute: () => RetailerRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
+  '/login': typeof LoginRoute
+  '/register': typeof RegisterRoute
+  '/dashboard': typeof RetailerDashboardRoute
+  '/audits/$id': typeof RetailerAuditsIdRoute
+  '/smart-audit/results': typeof RetailerSmartAuditResultsRoute
+  '/audits/': typeof RetailerAuditsIndexRoute
+  '/smart-audit/': typeof RetailerSmartAuditIndexRoute
+  '/audits/$id/report': typeof RetailerAuditsIdReportRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
+  '/login': typeof LoginRoute
+  '/register': typeof RegisterRoute
+  '/dashboard': typeof RetailerDashboardRoute
+  '/audits/$id': typeof RetailerAuditsIdRoute
+  '/smart-audit/results': typeof RetailerSmartAuditResultsRoute
+  '/audits': typeof RetailerAuditsIndexRoute
+  '/smart-audit': typeof RetailerSmartAuditIndexRoute
+  '/audits/$id/report': typeof RetailerAuditsIdReportRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_retailer': typeof RetailerRouteWithChildren
+  '/admin': typeof AdminRoute
+  '/login': typeof LoginRoute
+  '/register': typeof RegisterRoute
+  '/_retailer/dashboard': typeof RetailerDashboardRoute
+  '/_retailer/audits/$id': typeof RetailerAuditsIdRoute
+  '/_retailer/smart-audit/results': typeof RetailerSmartAuditResultsRoute
+  '/_retailer/audits/': typeof RetailerAuditsIndexRoute
+  '/_retailer/smart-audit/': typeof RetailerSmartAuditIndexRoute
+  '/_retailer/audits/$id_/report': typeof RetailerAuditsIdReportRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/admin'
+    | '/login'
+    | '/register'
+    | '/dashboard'
+    | '/audits/$id'
+    | '/smart-audit/results'
+    | '/audits/'
+    | '/smart-audit/'
+    | '/audits/$id/report'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/admin'
+    | '/login'
+    | '/register'
+    | '/dashboard'
+    | '/audits/$id'
+    | '/smart-audit/results'
+    | '/audits'
+    | '/smart-audit'
+    | '/audits/$id/report'
+  id:
+    | '__root__'
+    | '/'
+    | '/_retailer'
+    | '/admin'
+    | '/login'
+    | '/register'
+    | '/_retailer/dashboard'
+    | '/_retailer/audits/$id'
+    | '/_retailer/smart-audit/results'
+    | '/_retailer/audits/'
+    | '/_retailer/smart-audit/'
+    | '/_retailer/audits/$id_/report'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  RetailerRoute: typeof RetailerRouteWithChildren
+  AdminRoute: typeof AdminRoute
+  LoginRoute: typeof LoginRoute
+  RegisterRoute: typeof RegisterRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +172,107 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_retailer': {
+      id: '/_retailer'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof RetailerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/register': {
+      id: '/register'
+      path: '/register'
+      fullPath: '/register'
+      preLoaderRoute: typeof RegisterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_retailer/dashboard': {
+      id: '/_retailer/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof RetailerDashboardRouteImport
+      parentRoute: typeof RetailerRoute
+    }
+    '/_retailer/audits/': {
+      id: '/_retailer/audits/'
+      path: '/audits'
+      fullPath: '/audits/'
+      preLoaderRoute: typeof RetailerAuditsIndexRouteImport
+      parentRoute: typeof RetailerRoute
+    }
+    '/_retailer/audits/$id': {
+      id: '/_retailer/audits/$id'
+      path: '/audits/$id'
+      fullPath: '/audits/$id'
+      preLoaderRoute: typeof RetailerAuditsIdRouteImport
+      parentRoute: typeof RetailerRoute
+    }
+    '/_retailer/smart-audit/': {
+      id: '/_retailer/smart-audit/'
+      path: '/smart-audit'
+      fullPath: '/smart-audit/'
+      preLoaderRoute: typeof RetailerSmartAuditIndexRouteImport
+      parentRoute: typeof RetailerRoute
+    }
+    '/_retailer/smart-audit/results': {
+      id: '/_retailer/smart-audit/results'
+      path: '/smart-audit/results'
+      fullPath: '/smart-audit/results'
+      preLoaderRoute: typeof RetailerSmartAuditResultsRouteImport
+      parentRoute: typeof RetailerRoute
+    }
+    '/_retailer/audits/$id_/report': {
+      id: '/_retailer/audits/$id_/report'
+      path: '/audits/$id/report'
+      fullPath: '/audits/$id/report'
+      preLoaderRoute: typeof RetailerAuditsIdReportRouteImport
+      parentRoute: typeof RetailerRoute
+    }
   }
 }
 
+interface RetailerRouteChildren {
+  RetailerDashboardRoute: typeof RetailerDashboardRoute
+  RetailerAuditsIdRoute: typeof RetailerAuditsIdRoute
+  RetailerSmartAuditResultsRoute: typeof RetailerSmartAuditResultsRoute
+  RetailerAuditsIndexRoute: typeof RetailerAuditsIndexRoute
+  RetailerSmartAuditIndexRoute: typeof RetailerSmartAuditIndexRoute
+  RetailerAuditsIdReportRoute: typeof RetailerAuditsIdReportRoute
+}
+
+const RetailerRouteChildren: RetailerRouteChildren = {
+  RetailerDashboardRoute: RetailerDashboardRoute,
+  RetailerAuditsIdRoute: RetailerAuditsIdRoute,
+  RetailerSmartAuditResultsRoute: RetailerSmartAuditResultsRoute,
+  RetailerAuditsIndexRoute: RetailerAuditsIndexRoute,
+  RetailerSmartAuditIndexRoute: RetailerSmartAuditIndexRoute,
+  RetailerAuditsIdReportRoute: RetailerAuditsIdReportRoute,
+}
+
+const RetailerRouteWithChildren = RetailerRoute._addFileChildren(
+  RetailerRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  RetailerRoute: RetailerRouteWithChildren,
+  AdminRoute: AdminRoute,
+  LoginRoute: LoginRoute,
+  RegisterRoute: RegisterRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
